@@ -1,31 +1,27 @@
-/* Variables de color y tipografía con alto contraste para accesibilidad */
 :root {
-  --bg-page: #f3f6f8;
-  --bg-card: #ffffff;
-  --bg-subtle: #eef3f7;
-  --text-main: #0f172a;
-  --text-muted: #334155;
-  --brand-primary: #0b5cab;
-  --brand-primary-hover: #084480;
-  --brand-secondary: #1e293b;
-  --brand-secondary-hover: #0f172a;
-  --border-color: #cbd5e1;
+  --fondo-pagina: #f4f7f9;
+  --fondo-blanco: #ffffff;
+  --fondo-destacado: #eaf2f8;
+  --fondo-fila: #f8fafc;
+  --texto-oscuro: #0f172a;
+  --texto-secundario: #334155;
+  --borde-suave: #cbd5e1;
+  --azul-marca: #0a58ca;
+  --azul-marca-hover: #084298;
+  --oscuro-boton: #1e293b;
+  --oscuro-boton-hover: #0f172a;
 
-  /* Estados */
-  --pending-bg: #fef3c7;
-  --pending-text: #78350f;
-  --pending-border: #f59e0b;
+  /* Estados con alto contraste */
+  --pendiente-fondo: #fef3c7;
+  --pendiente-texto: #78350f;
+  --pendiente-borde: #f59e0b;
 
-  --confirmed-bg: #dcfce7;
-  --confirmed-text: #14532d;
-  --confirmed-border: #22c55e;
+  --confirmada-fondo: #dcfce7;
+  --confirmada-texto: #14532d;
+  --confirmada-borde: #22c55e;
 
-  --refill-bg: #fff7ed;
-  --refill-border: #fdba74;
-
-  --radius-card: 16px;
-  --radius-btn: 10px;
-  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --alerta-reposicion-fondo: #fff7ed;
+  --alerta-reposicion-borde: #fdba74;
 }
 
 * {
@@ -36,252 +32,393 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: var(--bg-page);
-  color: var(--text-main);
+  background-color: var(--fondo-pagina);
+  color: var(--texto-oscuro);
   line-height: 1.5;
   font-size: 16px;
-  padding: 24px 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Contenedor centrado con ancho máximo en computadora */
-.app-container {
-  max-width: 680px;
+/* 1 y 2. Encabezado */
+.encabezado {
+  background-color: var(--fondo-blanco);
+  border-bottom: 1px solid var(--borde-suave);
+}
+
+.barra-superior {
+  max-width: 1040px;
   margin: 0 auto;
-}
-
-/* 1. Encabezado */
-.app-header {
-  margin-bottom: 24px;
-}
-
-.brand-name {
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--brand-primary);
-  margin-bottom: 4px;
-}
-
-.page-title {
-  font-size: 1.85rem;
-  font-weight: 800;
-  color: var(--text-main);
-  margin-bottom: 10px;
-}
-
-.summary-badge {
-  display: inline-block;
-  background-color: var(--bg-subtle);
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 999px;
-}
-
-.main-content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-/* Tarjetas generales */
-.card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-card);
-  padding: 20px;
-  box-shadow: var(--shadow-card);
-}
-
-/* 2. Tarjeta principal */
-.card-primary {
-  border-top: 5px solid var(--brand-primary);
-}
-
-.card-header {
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.card-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.med-list {
-  display: flex;
-  flex-direction: column;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: 16px;
 }
 
-.med-row {
+.logo {
+  grid-column: 2;
+  justify-self: center;
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--azul-marca);
+  text-decoration: none;
+}
+
+.acciones-usuario {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.buscador {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.buscador label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--texto-secundario);
+}
+
+.buscador input {
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  color: var(--texto-oscuro);
+  background-color: var(--fondo-blanco);
+  border: 2px solid var(--borde-suave);
+  border-radius: 8px;
+  min-width: 210px;
+}
+
+.buscador input:focus {
+  outline: none;
+  border-color: var(--azul-marca);
+}
+
+.enlace-perfil {
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--azul-marca);
+  text-decoration: none;
+  border: 2px solid var(--azul-marca);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.enlace-perfil:hover {
+  background-color: var(--fondo-destacado);
+}
+
+/* Segunda fila: Menú centrado */
+.menu-principal {
+  border-top: 1px solid var(--borde-suave);
+  background-color: var(--fondo-fila);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.menu-principal a {
+  color: var(--texto-oscuro);
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.menu-principal a:hover,
+.menu-principal a:focus-visible {
+  color: var(--azul-marca);
+  background-color: var(--fondo-destacado);
+}
+
+/* Contenedor principal */
+.contenedor-principal {
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* 3. Bloque ancho y destacado */
+.bloque-destacado {
+  background-color: var(--fondo-destacado);
+  border: 2px solid #bfd7ed;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.cabecera-destacada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cabecera-destacada h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--texto-oscuro);
+}
+
+.resumen-tomas {
+  background-color: var(--fondo-blanco);
+  color: var(--texto-oscuro);
+  border: 1px solid var(--borde-suave);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+}
+
+.proxima-toma {
+  background-color: var(--fondo-blanco);
+  border: 1px solid var(--borde-suave);
+  border-top: 5px solid var(--azul-marca);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.proxima-toma h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--texto-oscuro);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--borde-suave);
+}
+
+.fila-medicamento {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  background-color: var(--fondo-fila);
+  border: 1px solid var(--borde-suave);
+  border-radius: 10px;
   padding: 16px;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
 }
 
-.med-info {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.med-top {
+.info-medicamento {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-}
-
-.med-name {
   font-size: 1.15rem;
+}
+
+.nombre-medicamento {
+  font-weight: 800;
+  color: var(--texto-oscuro);
+}
+
+.separador {
+  color: var(--texto-secundario);
   font-weight: 700;
-  color: var(--text-main);
 }
 
-.med-dosage {
-  font-size: 1rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-/* Etiquetas de estado */
-.badge {
+/* Etiquetas de estado escritas con palabras */
+.estado {
   display: inline-block;
-  font-size: 0.875rem;
-  font-weight: 700;
-  padding: 4px 10px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 4px 12px;
   border-radius: 6px;
-  letter-spacing: 0.01em;
 }
 
-.badge-pending {
-  background-color: var(--pending-bg);
-  color: var(--pending-text);
-  border: 1px solid var(--pending-border);
+.estado-pendiente {
+  background-color: var(--pendiente-fondo);
+  color: var(--pendiente-texto);
+  border: 1px solid var(--pendiente-borde);
 }
 
-.badge-confirmed {
-  background-color: var(--confirmed-bg);
-  color: var(--confirmed-text);
-  border: 1px solid var(--confirmed-border);
+.estado-confirmada {
+  background-color: var(--confirmada-fondo);
+  color: var(--confirmada-texto);
+  border: 1px solid var(--confirmada-borde);
 }
 
-/* Botones grandes y accesibles */
+/* Botones grandes */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 12px 20px;
-  font-size: 1rem;
-  font-weight: 700;
+  min-height: 50px;
+  padding: 12px 22px;
+  font-size: 1.05rem;
+  font-weight: 800;
   border: none;
-  border-radius: var(--radius-btn);
+  border-radius: 10px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.15s ease, transform 0.05s ease;
-}
-
-.btn:active {
-  transform: scale(0.99);
+  transition: background-color 0.15s ease;
 }
 
 .btn:focus-visible {
-  outline: 3px solid var(--brand-primary);
+  outline: 3px solid var(--azul-marca);
   outline-offset: 2px;
 }
 
-.btn-primary {
-  background-color: var(--brand-primary);
+.btn-primario {
+  background-color: var(--azul-marca);
   color: #ffffff;
 }
 
-.btn-primary:hover {
-  background-color: var(--brand-primary-hover);
+.btn-primario:hover {
+  background-color: var(--azul-marca-hover);
 }
 
-.btn-secondary {
-  background-color: var(--brand-secondary);
+.btn-secundario {
+  background-color: var(--oscuro-boton);
   color: #ffffff;
 }
 
-.btn-secondary:hover {
-  background-color: var(--brand-secondary-hover);
+.btn-secundario:hover {
+  background-color: var(--oscuro-boton-hover);
 }
 
-/* 3. Sección Tomas de hoy */
-.section-history {
+/* 4. Dos tarjetas lado a lado */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.tarjeta {
+  background-color: var(--fondo-blanco);
+  border: 1px solid var(--borde-suave);
+  border-radius: 14px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-.section-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.history-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 16px;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text-main);
-}
-
-/* 4. Tarjeta de reposición */
-.card-refill {
-  background-color: var(--refill-bg);
-  border: 1px solid var(--refill-border);
-}
-
-.refill-row {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
 
-.refill-text {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-main);
+.tarjeta h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--texto-oscuro);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--borde-suave);
 }
 
-/* Adaptación para celular (pantallas menores a 600px) */
-@media (max-width: 600px) {
-  body {
-    padding: 16px 12px;
+.tarjeta-reposicion {
+  background-color: var(--alerta-reposicion-fondo);
+  border-color: var(--alerta-reposicion-borde);
+}
+
+.detalle-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.texto-registro {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--texto-oscuro);
+}
+
+/* 5. Pie de página */
+.pie-pagina {
+  background-color: var(--fondo-blanco);
+  border-top: 1px solid var(--borde-suave);
+  padding: 24px 20px;
+}
+
+.contenedor-pie {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo-pie {
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--azul-marca);
+}
+
+.enlaces-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.enlaces-pie a {
+  color: var(--texto-oscuro);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.enlaces-pie a:hover {
+  color: var(--azul-marca);
+  text-decoration: underline;
+}
+
+/* Adaptación para móvil */
+@media (max-width: 768px) {
+  .barra-superior {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
-  .page-title {
-    font-size: 1.6rem;
+  .espacio-izquierdo {
+    display: none;
   }
 
-  .med-row,
-  .refill-row {
+  .acciones-usuario {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .buscador input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .enlace-perfil {
+    text-align: center;
+  }
+
+  .fila-medicamento {
     flex-direction: column;
     align-items: stretch;
   }
 
   .btn {
     width: 100%;
+  }
+
+  .tarjetas {
+    grid-template-columns: 1fr;
   }
 }

@@ -3,71 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TICTOMA · Mi tratamiento de hoy</title>
+  <title>TICTOMA · Inicio del paciente</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-container">
-    <!-- 1. Encabezado -->
-    <header class="app-header">
-      <div class="brand-name">TICTOMA</div>
-      <h1 class="page-title">Mi tratamiento de hoy</h1>
-      <p class="summary-badge" role="status">1 de 3 tomas confirmadas</p>
-    </header>
+  <header class="encabezado">
+    <div class="barra-superior">
+      <div class="espacio-izquierdo" aria-hidden="true"></div>
+      <a class="logo" href="#inicio">TICTOMA</a>
 
-    <main class="main-content">
-      <!-- 2. Tarjeta principal: Próxima toma -->
-      <section class="card card-primary" aria-labelledby="proxima-toma-titulo">
-        <div class="card-header">
-          <h2 id="proxima-toma-titulo" class="card-title">Próxima toma · 8:00 a. m.</h2>
+      <div class="acciones-usuario">
+        <div class="buscador">
+          <label for="buscar">Buscar medicamento</label>
+          <input type="search" id="buscar" placeholder="Nombre del medicamento">
+        </div>
+        <a class="enlace-perfil" href="#">Mi perfil</a>
+      </div>
+    </div>
+
+    <nav class="menu-principal" aria-label="Menú principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#medicamentos">Mis medicamentos</a>
+      <a href="#reposiciones">Reposiciones</a>
+      <a href="#ayuda">Ayuda</a>
+    </nav>
+  </header>
+
+  <main id="inicio" class="contenedor-principal">
+    <section class="bloque-destacado" aria-labelledby="titulo-tratamiento">
+      <div class="cabecera-destacada">
+        <h1 id="titulo-tratamiento">Mi tratamiento de hoy</h1>
+        <p class="resumen-tomas" role="status">1 de 3 tomas confirmadas</p>
+      </div>
+
+      <article class="proxima-toma" aria-labelledby="titulo-proxima-toma">
+        <h2 id="titulo-proxima-toma">Próxima toma · 8:00 a. m.</h2>
+
+        <div class="fila-medicamento">
+          <div class="info-medicamento">
+            <span class="nombre-medicamento">Medicamento A</span>
+            <span class="separador" aria-hidden="true">·</span>
+            <span class="estado estado-pendiente">Pendiente</span>
+          </div>
+          <button type="button" class="btn btn-primario" aria-label="Confirmar toma de Medicamento A">
+            Confirmar toma
+          </button>
         </div>
 
-        <div class="med-list">
-          <!-- Fila Medicamento A -->
-          <div class="med-row">
-            <div class="med-info">
-              <div class="med-top">
-                <span class="med-name">Medicamento A</span>
-                <span class="badge badge-pending">Pendiente</span>
-              </div>
-              <span class="med-dosage">Cantidad según receta</span>
-            </div>
-            <button type="button" class="btn btn-primary">Confirmar toma</button>
+        <div class="fila-medicamento">
+          <div class="info-medicamento">
+            <span class="nombre-medicamento">Medicamento B</span>
+            <span class="separador" aria-hidden="true">·</span>
+            <span class="estado estado-pendiente">Pendiente</span>
           </div>
+          <button type="button" class="btn btn-primario" aria-label="Confirmar toma de Medicamento B">
+            Confirmar toma
+          </button>
+        </div>
+      </article>
+    </section>
 
-          <!-- Fila Medicamento B -->
-          <div class="med-row">
-            <div class="med-info">
-              <div class="med-top">
-                <span class="med-name">Medicamento B</span>
-                <span class="badge badge-pending">Pendiente</span>
-              </div>
-              <span class="med-dosage">Cantidad según receta</span>
-            </div>
-            <button type="button" class="btn btn-primary">Confirmar toma</button>
-          </div>
+    <div class="tarjetas">
+      <section id="medicamentos" class="tarjeta" aria-labelledby="titulo-medicamentos">
+        <h2 id="titulo-medicamentos">Mis medicamentos</h2>
+        <div class="detalle-tarjeta">
+          <p class="texto-registro">
+            Medicamento C · 7:00 a. m. · <span class="estado estado-confirmada">Confirmada</span>
+          </p>
         </div>
       </section>
 
-      <!-- 3. Sección: Tomas de hoy -->
-      <section class="section-history" aria-labelledby="tomas-hoy-titulo">
-        <h2 id="tomas-hoy-titulo" class="section-title">Tomas de hoy</h2>
-        <div class="history-row">
-          <span class="history-text">Medicamento C · 7:00 a. m. · </span>
-          <span class="badge badge-confirmed">Confirmada</span>
+      <section id="reposiciones" class="tarjeta tarjeta-reposicion" aria-labelledby="titulo-reposiciones">
+        <h2 id="titulo-reposiciones">Reposiciones</h2>
+        <div class="detalle-tarjeta">
+          <p class="texto-registro">Medicamento A · Quedan 2 pastillas</p>
+          <button type="button" class="btn btn-secundario">Solicitar reposición</button>
         </div>
       </section>
+    </div>
+  </main>
 
-      <!-- 4. Tarjeta de reposición -->
-      <section class="card card-refill" aria-label="Aviso de reposición de medicamento">
-        <div class="refill-row">
-          <div class="refill-info">
-            <span class="refill-text">Medicamento A · Quedan 2 pastillas</span>
-          </div>
-          <button type="button" class="btn btn-secondary">Solicitar reposición</button>
-        </div>
-      </section>
-    </main>
-  </div>
+  <footer id="ayuda" class="pie-pagina">
+    <div class="contenedor-pie">
+      <p class="logo-pie">TICTOMA</p>
+      <nav class="enlaces-pie" aria-label="Enlaces del pie de página">
+        <a href="#ayuda">Ayuda</a>
+        <a href="#">Contacto</a>
+        <a href="#">Privacidad</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

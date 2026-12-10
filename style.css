@@ -1,0 +1,287 @@
+/* Variables de color y tipografía con alto contraste para accesibilidad */
+:root {
+  --bg-page: #f3f6f8;
+  --bg-card: #ffffff;
+  --bg-subtle: #eef3f7;
+  --text-main: #0f172a;
+  --text-muted: #334155;
+  --brand-primary: #0b5cab;
+  --brand-primary-hover: #084480;
+  --brand-secondary: #1e293b;
+  --brand-secondary-hover: #0f172a;
+  --border-color: #cbd5e1;
+
+  /* Estados */
+  --pending-bg: #fef3c7;
+  --pending-text: #78350f;
+  --pending-border: #f59e0b;
+
+  --confirmed-bg: #dcfce7;
+  --confirmed-text: #14532d;
+  --confirmed-border: #22c55e;
+
+  --refill-bg: #fff7ed;
+  --refill-border: #fdba74;
+
+  --radius-card: 16px;
+  --radius-btn: 10px;
+  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  font-size: 16px;
+  padding: 24px 16px;
+}
+
+/* Contenedor centrado con ancho máximo en computadora */
+.app-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* 1. Encabezado */
+.app-header {
+  margin-bottom: 24px;
+}
+
+.brand-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--brand-primary);
+  margin-bottom: 4px;
+}
+
+.page-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.summary-badge {
+  display: inline-block;
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Tarjetas generales */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+/* 2. Tarjeta principal */
+.card-primary {
+  border-top: 5px solid var(--brand-primary);
+}
+
+.card-header {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.med-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.med-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.med-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.med-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.med-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.med-dosage {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Etiquetas de estado */
+.badge {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.01em;
+}
+
+.badge-pending {
+  background-color: var(--pending-bg);
+  color: var(--pending-text);
+  border: 1px solid var(--pending-border);
+}
+
+.badge-confirmed {
+  background-color: var(--confirmed-bg);
+  color: var(--confirmed-text);
+  border: 1px solid var(--confirmed-border);
+}
+
+/* Botones grandes y accesibles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--brand-secondary);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: var(--brand-secondary-hover);
+}
+
+/* 3. Sección Tomas de hoy */
+.section-history {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* 4. Tarjeta de reposición */
+.card-refill {
+  background-color: var(--refill-bg);
+  border: 1px solid var(--refill-border);
+}
+
+.refill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.refill-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Adaptación para celular (pantallas menores a 600px) */
+@media (max-width: 600px) {
+  body {
+    padding: 16px 12px;
+  }
+
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .med-row,
+  .refill-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
